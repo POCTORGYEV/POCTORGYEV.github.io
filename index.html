@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POCTORGYEV · Security — пентест, OSINT, безопасность ИИ-агентов</title>
-<meta name="description" content="Независимые услуги кибербезопасности: пентест веб-приложений и инфраструктуры, OSINT-расследования, аудит безопасности ИИ-агентов, web3-разработка. Отчёты с доказательствами и конкретными фиксами.">
-<meta property="og:title" content="POCTORGYEV · Security — кибербезопасность без слепых зон">
-<meta property="og:description" content="Пентест, OSINT, безопасность ИИ-агентов, web3. Отчёт с доказательствами и планом исправлений — а не список CVE.">
+<title>POCTORGYEV — разработчик и security-специалист: боты, сайты, web3, пентест</title>
+<meta name="description" content="Full-cycle разработка и кибербезопасность: Telegram/Discord-боты, сайты и веб-приложения, backend на Python, Web3 (Solidity/Tact/TON), кастомные инструменты. Пентест, OSINT, аудит ИИ-агентов — отчёты с доказательствами.">
+<meta property="og:title" content="POCTORGYEV — боты, сайты, web3, пентест">
+<meta property="og:description" content="Full-cycle разработчик и security-специалист: Python · Rust · Solidity/Tact · C/C++ · GDScript. Боты, сайты, backend, Web3 + независимые аудиты с отчётом по факту.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
@@ -30,7 +30,6 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
     line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  /* фоновая сетка + свечение */
   body::before{
     content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     background:
@@ -42,30 +41,20 @@
   }
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-  /* ── header ─────────────────────────────── */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:rgba(11,15,20,.72);border-bottom:1px solid var(--panel-border);
-  }
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,15,20,.72);border-bottom:1px solid var(--panel-border)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-family:var(--mono);font-weight:700;font-size:.95rem;letter-spacing:.04em;text-decoration:none;color:var(--text)}
   .logo b{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .nav a.link{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.9rem;transition:color .15s}
   .nav a.link:hover{color:var(--text)}
-  @media(max-width:640px){.nav a.link:not(.cta){display:none}}
+  @media(max-width:700px){.nav a.link:not(.cta){display:none}}
 
-  /* ── buttons ────────────────────────────── */
-  .btn{
-    display:inline-block;padding:.72rem 1.5rem;border-radius:10px;font-size:.95rem;font-weight:600;
-    text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s;cursor:pointer;border:1px solid transparent;
-  }
+  .btn{display:inline-block;padding:.72rem 1.5rem;border-radius:10px;font-size:.95rem;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s;cursor:pointer;border:1px solid transparent}
   .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06131a}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(34,211,238,.35)}
   .btn-ghost{border-color:var(--panel-border);color:var(--text);background:var(--panel)}
   .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
 
-  /* ── hero ───────────────────────────────── */
   .hero{padding:96px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
   @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:56px}}
   .kicker{font-family:var(--mono);color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
@@ -74,7 +63,6 @@
   .hero p.sub{color:var(--muted);font-size:1.08rem;max-width:34em;margin-bottom:30px}
   .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
 
-  /* терминал */
   .term{background:#0d1219;border:1px solid var(--panel-border);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;font-family:var(--mono);font-size:.8rem;line-height:1.7}
   .term-bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--panel-border);background:rgba(255,255,255,.02)}
   .dot{width:11px;height:11px;border-radius:50%}
@@ -82,13 +70,11 @@
   .term pre{padding:16px;overflow-x:auto;color:#a9b6c6}
   .t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-crit{color:var(--crit)}.t-dim{color:#5c6b7f}.t-acc{color:var(--accent)}
 
-  /* ── sections ───────────────────────────── */
   section{padding:72px 0}
   .sec-head{margin-bottom:40px;max-width:44em}
   h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
   .sec-head p{color:var(--muted)}
 
-  /* карточки услуг */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
   .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:26px;transition:transform .18s,border-color .18s,box-shadow .18s}
   .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45);box-shadow:0 14px 40px rgba(0,0,0,.4)}
@@ -97,7 +83,14 @@
   .card p{color:var(--muted);font-size:.92rem}
   .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(34,211,238,.35);padding:2px 9px;border-radius:99px;margin-top:14px}
 
-  /* проекты */
+  /* стек */
+  .stack-group{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:24px;margin-bottom:16px}
+  .stack-group h3{font-size:.8rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-family:var(--mono);font-size:.8rem;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--panel-border);color:var(--text);transition:border-color .15s,color .15s}
+  .chip:hover{border-color:rgba(34,211,238,.5)}
+  .chip.hot{background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(129,140,248,.16));border-color:rgba(34,211,238,.4)}
+
   .proj{display:flex;gap:18px;align-items:flex-start;background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:24px;margin-bottom:16px;transition:border-color .18s}
   .proj:hover{border-color:rgba(129,140,248,.5)}
   .proj .badge{font-family:var(--mono);font-size:.7rem;color:#06131a;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:3px 10px;border-radius:99px;white-space:nowrap;margin-top:4px}
@@ -107,14 +100,12 @@
   .proj a:hover{text-decoration:underline}
   @media(max-width:640px){.proj{flex-direction:column}.proj a{margin-left:0}}
 
-  /* процесс */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   .step{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:24px}
   .step .n{font-family:var(--mono);color:var(--accent-2);font-size:.8rem;margin-bottom:10px;display:block}
   .step h3{font-size:1rem;font-weight:700;margin-bottom:6px}
   .step p{color:var(--muted);font-size:.9rem}
 
-  /* contact */
   .contact-box{background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(129,140,248,.08));border:1px solid rgba(129,140,248,.3);border-radius:18px;padding:56px 40px;text-align:center}
   .contact-box h2{margin-bottom:10px}
   .contact-box p{color:var(--muted);max-width:36em;margin:0 auto 28px}
@@ -124,7 +115,6 @@
   footer a{color:var(--muted);text-decoration:none}
   footer a:hover{color:var(--text)}
 
-  /* появление при скролле */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
   .reveal.in{opacity:1;transform:none}
 </style>
@@ -133,11 +123,11 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><b>POCTORGYEV</b> · security</a>
+    <a class="logo" href="#top"><b>POCTORGYEV</b></a>
     <nav>
       <a class="link" href="#services">Услуги</a>
+      <a class="link" href="#stack">Стек</a>
       <a class="link" href="#projects">Проекты</a>
-      <a class="link" href="#process">Процесс</a>
       <a class="btn btn-primary link cta" style="padding:.5rem 1.1rem;margin-left:26px" href="#contact">Обсудить задачу</a>
     </nav>
   </div>
@@ -148,27 +138,25 @@
   <!-- ═══ HERO ═══ -->
   <div class="wrap hero">
     <div>
-      <div class="kicker">// pentest · osint · ai-security · web3</div>
-      <h1>Кибербезопасность<br><em>без слепых зон</em></h1>
-      <p class="sub">Независимые аудиты, пентест и расследования. Отчёт с доказательствами,
-      приоритетами и конкретными фиксами — а не список CVE «для галочки».</p>
+      <div class="kicker">// dev · bots · web3 · pentest · osint</div>
+      <h1>Делаю то, что<br><em>работает</em></h1>
+      <p class="sub">Full-cycle разработчик и security-специалист: боты, сайты, backend, Web3/TON, кастомные инструменты — и независимые аудиты. Результат с доказательствами, а не «обещания в ТЗ».</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#contact">Заказать аудит</a>
-        <a class="btn btn-ghost" href="#projects">Открытый код →</a>
+        <a class="btn btn-primary" href="#contact">Обсудить задачу</a>
+        <a class="btn btn-ghost" href="#stack">Смотреть стек ↓</a>
       </div>
     </div>
     <div class="term reveal in" aria-hidden="true">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-<pre>$ battlement . --fail-on high
+<pre>$ ./stealth search "заказ" -n 3
+<span class="t-acc">→</span> 12 источников · 0 капч · 4.2s
 
-<span class="t-dim">battlement — security posture report</span>
+$ battlement . --fail-on high
 Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
-
 <span class="t-crit">[CRITICAL]</span> SG-SEC-002  .env:3        GitHub token in plaintext
-<span class="t-warn">[HIGH    ]</span> SG-CFG-006  ci.yml:12     Untrusted event data → shell
-<span class="t-ok">[FIXED   ]</span> rotate token · pass via env: · pin actions
+<span class="t-ok">[FIXED   ]</span> rotate · env: · pin actions
 
-<span class="t-dim">$ exit 1 — CI blocked, secrets never shipped</span></pre>
+$ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span></pre>
     </div>
   </div>
 
@@ -176,45 +164,121 @@ Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
   <section id="services">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Услуги</h2>
-        <p>Работаю с малыми командами, стартапами и частными заказчиками. Фиксированная стоимость, понятный отчёт, поддержка до внедрения исправлений.</p>
+        <h2>Что я делаю</h2>
+        <p>Беру задачу целиком: от идеи и прототипа до продакшена, поддержки и документации. Фиксированная стоимость, понятные сроки.</p>
       </div>
       <div class="grid">
         <div class="card reveal">
+          <span class="ico">🤖</span>
+          <h3>Боты и автоматизация</h3>
+          <p>Telegram- и Discord-боты, парсеры и сборщики данных, антидетект-сбор (обход Cloudflare/капч), автопостинг, интеграции с API. Работают 24/7 без вашего участия.</p>
+          <span class="tag">python · camoufox</span>
+        </div>
+        <div class="card reveal">
+          <span class="ico">🌐</span>
+          <h3>Сайты и веб-приложения</h3>
+          <p>Лендинги, корпоративные сайты, админки, личные кабинеты. Чистый HTML/CSS/JS или под ваш стек — быстро, адаптивно, без тяжёлых фреймворков «по умолчанию».</p>
+          <span class="tag">frontend</span>
+        </div>
+        <div class="card reveal">
+          <span class="ico">⚙️</span>
+          <h3>Backend и API</h3>
+          <p>Асинхронный Python, REST-сервисы, интеграции с внешними API, базы данных, очереди задач. Архитектура под нагрузку — от скрипта до сервиса.</p>
+          <span class="tag">async · rest</span>
+        </div>
+        <div class="card reveal">
+          <span class="ico">⛓️</span>
+          <h3>Web3 и TON</h3>
+          <p>Смарт-контракты (Solidity, Tact), работа с кошельками и транзакциями, анализ dApp. От PoC до продакшена — с пониманием того, где теряются деньги.</p>
+          <span class="tag">solidity · tact</span>
+        </div>
+        <div class="card reveal">
           <span class="ico">🛡️</span>
-          <h3>Пентест веб-приложений и инфраструктуры</h3>
-          <p>OWASP Top 10, аутентификация, бизнес-логика, сеть и хосты. nmap / Burp / sqlmap + ручной анализ. Кейс: аудит кардинг-форума за Cloudflare — от TLS до мёртвого origin.</p>
+          <h3>Кибербезопасность: пентест и OSINT</h3>
+          <p>Аудит веб-приложений, инфраструктуры и бизнес-логики. OSINT-проверки контрагентов и утечек. Отчёт с доказательствами, приоритетами и готовыми фиксами.</p>
           <span class="tag">отчёт + фиксы</span>
         </div>
         <div class="card reveal">
-          <span class="ico">🕵️</span>
-          <h3>OSINT-расследования</h3>
-          <p>Проверка контрагентов, утечки данных, цифровые следы компаний и людей. Только легальные источники, каждое утверждение — с доказательством.</p>
-          <span class="tag">дискретно</span>
-        </div>
-        <div class="card reveal">
-          <span class="ico">🤖</span>
-          <h3>Безопасность ИИ-агентов и LLM-пайплайнов</h3>
+          <span class="ico">🤯</span>
+          <h3>Безопасность ИИ-агентов и LLM</h3>
           <p>Prompt injection, Trojan Source, скрытый Unicode в репозиториях, риски RAG-базы. Аудит того, что классический SAST не видит.</p>
           <span class="tag">2026-стандарт</span>
         </div>
         <div class="card reveal">
-          <span class="ico">🔌</span>
-          <h3>Security posture в CI/CD</h3>
-          <p>Встраиваю сканирование секретов, конфигураций и AI-поверхности в ваш пайплайн: SARIF для GitHub code scanning, гейты по severity.</p>
-          <span class="tag">battlement</span>
+          <span class="ico">🖥️</span>
+          <h3>Десктоп-инструменты и CLI</h3>
+          <p>Утилиты, внутренние инструменты, автоматизация рутины. C/C++, Rust, Python — под задачу: от консольного парсера до GUI.</p>
+          <span class="tag">rust · c++</span>
         </div>
         <div class="card reveal">
-          <span class="ico">⛓️</span>
-          <h3>Web3 и блокчейн-задачи</h3>
-          <p>Анализ смарт-контрактов, аудит кошельков и транзакций, интеграции. Фриланс под задачу — от PoC до продакшена.</p>
-          <span class="tag">freelance</span>
+          <span class="ico">🎮</span>
+          <h3>Прототипы и игры (Godot)</h3>
+          <p>Быстрые прототипы механик, демо-версии, GDScript. Когда нужно показать идею в действии — а не на слайдах.</p>
+          <span class="tag">gdscript</span>
         </div>
-        <div class="card reveal">
-          <span class="ico">🧰</span>
-          <h3>Кастомные инструменты и автоматизация</h3>
-          <p>RAT-панели, антидетект-браузеры, парсеры, скрипты под ваш стек. Python / Bash / C — то, что нужно именно вам.</p>
-          <span class="tag">под ключ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STACK ═══ -->
+  <section id="stack" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Стек и инструменты</h2>
+        <p>Выбираю инструмент под задачу, а не наоборот. Всё ниже — в реальном использовании, не «знаю теоретически».</p>
+      </div>
+
+      <div class="stack-group reveal">
+        <h3>Языки программирования</h3>
+        <div class="chips">
+          <span class="chip hot">Python</span>
+          <span class="chip hot">Rust</span>
+          <span class="chip hot">TypeScript</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Solidity</span>
+          <span class="chip">Tact (TON)</span>
+          <span class="chip">C / C++</span>
+          <span class="chip">GDScript</span>
+          <span class="chip">Bash / Shell</span>
+        </div>
+      </div>
+
+      <div class="stack-group reveal">
+        <h3>Веб, автоматизация и сборка</h3>
+        <div class="chips">
+          <span class="chip">HTML / CSS</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">Camoufox (антидетект)</span>
+          <span class="chip">Chrome DevTools Protocol</span>
+          <span class="chip">WASM</span>
+          <span class="chip">Docker / Podman</span>
+          <span class="chip">GitHub Actions · CI/CD</span>
+          <span class="chip">Nginx</span>
+        </div>
+      </div>
+
+      <div class="stack-group reveal">
+        <h3>Безопасность и разведка</h3>
+        <div class="chips">
+          <span class="chip">nmap</span>
+          <span class="chip">Burp Suite</span>
+          <span class="chip">sqlmap</span>
+          <span class="chip">Metasploit</span>
+          <span class="chip">Ghidra</span>
+          <span class="chip">Wireshark</span>
+          <span class="chip">hashcat / John</span>
+          <span class="chip">NVD · MITRE ATT&CK</span>
+        </div>
+      </div>
+
+      <div class="stack-group reveal">
+        <h3>Окружение и практики</h3>
+        <div class="chips">
+          <span class="chip">Parrot Security / Linux</span>
+          <span class="chip">Git · GitHub</span>
+          <span class="chip">TDD (unittest)</span>
+          <span class="chip">SARIF · code scanning</span>
+          <span class="chip">AArch64 / x86-64 ассемблер</span>
         </div>
       </div>
     </div>
@@ -224,7 +288,7 @@ Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
   <section id="projects" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Открытый код</h2>
+        <h2>Проекты</h2>
         <p>Инструменты, которые я строю для себя — и отдаю сообществу. Код открыт, лицензия MIT.</p>
       </div>
 
@@ -252,13 +316,13 @@ Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Как я работаю</h2>
-        <p>Методология, а не магия. Каждый шаг воспроизводим и задокументирован.</p>
+        <p>Прозрачно и без сюрпризов: вы всегда знаете, на каком этапе задача.</p>
       </div>
       <div class="steps">
-        <div class="step reveal"><span class="n">01 — recon</span><h3>Разведка</h3><p>Карта атаки: активы, поверхность, контекст бизнеса. Понимаю, что для вас критично.</p></div>
-        <div class="step reveal"><span class="n">02 — exploit</span><h3>Глубина</h3><p>Ручной анализ + автоматизация. Ищу не «что-нибудь», а цепочки до реального ущерба.</p></div>
-        <div class="step reveal"><span class="n">03 — report</span><h3>Отчёт</h3><p>Находки с доказательствами, severity и готовым фиксом. Приоритеты — по риску для бизнеса.</p></div>
-        <div class="step reveal"><span class="n">04 — fix</span><h3>Внедрение</h3><p>Помогаю исправить: код, конфиги, CI. Повторная проверка включена.</p></div>
+        <div class="step reveal"><span class="n">01 — brief</span><h3>Понимаю задачу</h3><p>Спрашиваю до того, как пишу код: цель, ограничения, критерии «готово». Оценка сроков и стоимости сразу.</p></div>
+        <div class="step reveal"><span class="n">02 — build</span><h3>Делаю</h3><p>Прототип → итерации. Показываю промежуточные результаты, а не «через две недели всё будет».</p></div>
+        <div class="step reveal"><span class="n">03 — ship</span><h3>Сдаю</h3><p>Код + документация + инструкция. Тесты там, где они имеют смысл. Всё работает до передачи.</p></div>
+        <div class="step reveal"><span class="n">04 — support</span><h3>Поддерживаю</h3><p>Исправления после релиза, доработки, обучение вашей команды. Не бросаю после «готово».</p></div>
       </div>
     </div>
   </section>
@@ -267,11 +331,10 @@ Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="contact-box reveal">
-        <h2>Обсудим вашу задачу?</h2>
-        <p>Опишите контекст — отвечу в течение рабочего дня с оценкой сроков и стоимости. Конфиденциальность гарантирована, NDA по запросу.</p>
+        <h2>Есть задача? Обсудим</h2>
+        <p>Бот, сайт, контракт, аудит — опишите контекст. Отвечу в течение рабочего дня с оценкой сроков и стоимости. Конфиденциальность гарантирована, NDA по запросу.</p>
         <div class="contacts">
-          <!-- ✏️ ЗАМЕНИТЕ на реальные контакты: email / telegram -->
-          <a class="btn btn-primary" href="mailto:reds0852@gmail.com?subject=Запрос на аудит безопасности">✉️ reds0852@gmail.com</a>
+          <a class="btn btn-primary" href="mailto:reds0852@gmail.com?subject=Запрос: разработка / аудит">✉️ reds0852@gmail.com</a>
           <a class="btn btn-ghost" href="https://t.me/TheSoulofGodmode" target="_blank" rel="noopener">✈️ Telegram: @TheSoulofGodmode</a>
         </div>
       </div>
@@ -282,13 +345,12 @@ Files scanned: 4   Findings: 9   Risk score: <span class="t-warn">67 (D)</span>
 
 <footer>
   <div class="wrap">
-    © 2026 POCTORGYEV · Security — независимые услуги кибербезопасности ·
+    © 2026 POCTORGYEV — разработка и кибербезопасность ·
     <a href="https://github.com/POCTORGYEV" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </footer>
 
 <script>
-// появление блоков при скролле (IntersectionObserver, без зависимостей)
 const io = new IntersectionObserver((entries)=>{
   for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }
 },{threshold:.12});
