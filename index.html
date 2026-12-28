@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POCTORGYEV — разработчик и security-специалист: боты, сайты, web3, пентест</title>
-<meta name="description" content="Full-cycle разработка и кибербезопасность: Telegram/Discord-боты, сайты и веб-приложения, backend на Python, Web3 (Solidity/Tact/TON), кастомные инструменты. Пентест, OSINT, аудит ИИ-агентов — отчёты с доказательствами.">
-<meta property="og:title" content="POCTORGYEV — боты, сайты, web3, пентест">
-<meta property="og:description" content="Full-cycle разработчик и security-специалист: Python · Rust · Solidity/Tact · C/C++ · GDScript. Боты, сайты, backend, Web3 + независимые аудиты с отчётом по факту.">
+<title>POCTORGYEV — портфолио: разработка · security · web3 · игры</title>
+<meta name="description" content="Портфолио full-cycle разработчика и security-инженера: боты, сайты, backend на Python, Web3 (Solidity/Tact/TON), игры на Godot, кастомные инструменты безопасности. Открытые проекты с тестами и CI — на GitHub.">
+<meta property="og:title" content="POCTORGYEV — портфолио разработчика и security-инженера">
+<meta property="og:description" content="Портфолио: боты, сайты, backend, Web3/TON, игры (Godot), инструменты безопасности. Python · Rust · TypeScript · Solidity/Tact · C/C++ · GDScript — открытый код с тестами и CI.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
@@ -62,6 +62,8 @@
   h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.sub{color:var(--muted);font-size:1.08rem;max-width:34em;margin-bottom:30px}
   .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:36px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .hero-stats b{display:block;font-size:1.2rem;color:var(--text);letter-spacing:-.01em}
 
   .term{background:#0d1219;border:1px solid var(--panel-border);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;font-family:var(--mono);font-size:.8rem;line-height:1.7}
   .term-bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--panel-border);background:rgba(255,255,255,.02)}
@@ -125,10 +127,10 @@
   <div class="wrap nav">
     <a class="logo" href="#top"><b>POCTORGYEV</b></a>
     <nav>
-      <a class="link" href="#services">Услуги</a>
+      <a class="link" href="#services">Направления</a>
       <a class="link" href="#stack">Стек</a>
       <a class="link" href="#projects">Проекты</a>
-      <a class="btn btn-primary link cta" style="padding:.5rem 1.1rem;margin-left:26px" href="#contact">Обсудить задачу</a>
+      <a class="btn btn-primary link cta" style="padding:.5rem 1.1rem;margin-left:26px" href="#contact">Связаться</a>
     </nav>
   </div>
 </header>
@@ -140,10 +142,16 @@
     <div>
       <div class="kicker">// dev · bots · web3 · pentest · osint</div>
       <h1>Делаю то, что<br><em>работает</em></h1>
-      <p class="sub">Full-cycle разработчик и security-специалист: боты, сайты, backend, Web3/TON, кастомные инструменты — и независимые аудиты. Результат с доказательствами, а не «обещания в ТЗ».</p>
+      <p class="sub">Full-cycle разработчик и security-инженер: боты, сайты, backend, Web3/TON, игры на Godot, кастомные инструменты безопасности. Всё — работающий код с тестами и CI; лучшие проекты открыты на GitHub (MIT).</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#contact">Обсудить задачу</a>
+        <a class="btn btn-primary" href="#projects">Смотреть проекты</a>
         <a class="btn btn-ghost" href="#stack">Смотреть стек ↓</a>
+      </div>
+      <div class="hero-stats" aria-hidden="true">
+        <span><b>6</b>открытых проектов</span>
+        <span><b>180+</b>автотестов в CI</span>
+        <span><b>7</b>языков в стеке</span>
+        <span><b>MIT</b>лицензия кода</span>
       </div>
     </div>
     <div class="term reveal in" aria-hidden="true">
@@ -161,14 +169,14 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
   <section id="services">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Что я делаю</h2>
-        <p>Беру задачу целиком: от идеи и прототипа до продакшена, поддержки и документации. Фиксированная стоимость, понятные сроки.</p>
+        <h2>Чем занимаюсь</h2>
+        <p>Полный цикл — от идеи и прототипа до продакшена, тестов и документации. Ниже направления, где есть реальный опыт и работающий код: любой проект можно открыть на GitHub и проверить.</p>
       </div>
       <div class="grid">
         <div class="card reveal">
           <span class="ico">🤖</span>
           <h3>Боты и автоматизация</h3>
-          <p>Telegram- и Discord-боты, парсеры и сборщики данных, антидетект-сбор (обход Cloudflare/капч), автопостинг, интеграции с API. Работают 24/7 без вашего участия.</p>
+          <p>Telegram- и Discord-боты, парсеры и сборщики данных, антидетект-сбор (обход Cloudflare/капч), автопостинг, интеграции с API — от простого бота до распределённой автоматизации.</p>
           <span class="tag">python · camoufox</span>
         </div>
         <div class="card reveal">
@@ -311,7 +319,7 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
         <span class="badge">web3</span>
         <div>
           <h3>ballast ⚓ — закалированный ERC-4626 стейкинг-вольт</h3>
-          <p>Solidity 0.8.26, zero external dependencies: Math (mulDiv на цифрах base-2¹²⁸), SafeERC20, Ownable2Step, Pausable и ReentrancyGuard написаны с нуля — без OpenZeppelin. Reward emissions с Compound-style учётом, защита first-depositor, dust-guards, overflow-safe математика. 35 тестов: unit + fuzz + дифференциальные векторы + инварианты (~128k вызовов), Slither в CI.</p>
+          <p>Solidity 0.8.26, zero external dependencies: Math (mulDiv на цифрах base-2¹²⁸), SafeERC20, Ownable2Step, Pausable и ReentrancyGuard написаны с нуля — без OpenZeppelin. Reward emissions с Compound-style учётом, защита first-depositor, dust-guards, overflow-safe математика. 39 тестов: unit + fuzz + дифференциальные векторы + инварианты (~128k вызовов), Slither в CI.</p>
         </div>
         <a href="https://github.com/POCTORGYEV/ballast" target="_blank" rel="noopener">github ↗</a>
       </div>
@@ -350,14 +358,14 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
   <section id="process" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Как я работаю</h2>
-        <p>Прозрачно и без сюрпризов: вы всегда знаете, на каком этапе задача.</p>
+        <h2>Принципы</h2>
+        <p>Эти стандарты видны в каждом репозитории — их можно проверить по коду, а не верить на слово.</p>
       </div>
       <div class="steps">
-        <div class="step reveal"><span class="n">01 — brief</span><h3>Понимаю задачу</h3><p>Спрашиваю до того, как пишу код: цель, ограничения, критерии «готово». Оценка сроков и стоимости сразу.</p></div>
-        <div class="step reveal"><span class="n">02 — build</span><h3>Делаю</h3><p>Прототип → итерации. Показываю промежуточные результаты, а не «через две недели всё будет».</p></div>
-        <div class="step reveal"><span class="n">03 — ship</span><h3>Сдаю</h3><p>Код + документация + инструкция. Тесты там, где они имеют смысл. Всё работает до передачи.</p></div>
-        <div class="step reveal"><span class="n">04 — support</span><h3>Поддерживаю</h3><p>Исправления после релиза, доработки, обучение вашей команды. Не бросаю после «готово».</p></div>
+        <div class="step reveal"><span class="n">01 — open</span><h3>Открытый код</h3><p>Важные инструменты публикую на GitHub под MIT. Код — лучший аргумент в пользу качества.</p></div>
+        <div class="step reveal"><span class="n">02 — tests</span><h3>Тесты и CI</h3><p>Каждый инструмент идёт с тест-сьютом: unit, fuzz, интеграционные. Зелёный CI — минимум, а не награда.</p></div>
+        <div class="step reveal"><span class="n">03 — docs</span><h3>Документация</h3><p>README объясняет, что делает проект и почему так устроен. Без «just works» без объяснений.</p></div>
+        <div class="step reveal"><span class="n">04 — clear</span><h3>Без чёрных ящиков</h3><p>Решения и компромиссы объясняю по-человечески: что выбрано, от чего отказался и зачем.</p></div>
       </div>
     </div>
   </section>
@@ -366,8 +374,8 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="contact-box reveal">
-        <h2>Есть задача? Обсудим</h2>
-        <p>Бот, сайт, контракт, аудит — опишите контекст. Отвечу в течение рабочего дня с оценкой сроков и стоимости. Конфиденциальность гарантирована, NDA по запросу.</p>
+        <h2>Открыт к интересным проектам</h2>
+        <p>Хотите обсудить проект, коллаборацию или просто посмотреть код — пишите. Лучшее портфолио лежит на GitHub: его можно потрогать руками.</p>
         <div class="contacts">
           <a class="btn btn-primary" href="mailto:reds0852@gmail.com?subject=Запрос: разработка / аудит">✉️ reds0852@gmail.com</a>
           <a class="btn btn-ghost" href="https://t.me/TheSoulofGodmode" target="_blank" rel="noopener">✈️ Telegram: @TheSoulofGodmode</a>
@@ -380,7 +388,7 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
 
 <footer>
   <div class="wrap">
-    © 2026 POCTORGYEV — разработка и кибербезопасность ·
+    © 2026 POCTORGYEV — портфолио: разработка · security · web3 · игры ·
     <a href="https://github.com/POCTORGYEV" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </footer>
