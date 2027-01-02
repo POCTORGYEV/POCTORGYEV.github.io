@@ -73,6 +73,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px)
 .btn.primary{background:linear-gradient(92deg,var(--cyan),#38bdf8);color:#04121c;border:none;font-weight:800}
 .btn.primary:hover{box-shadow:0 6px 22px rgba(34,211,238,.4)}
 .btn svg{flex:none}
+.lang{display:inline-flex;align-items:center;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;margin-left:8px}
+.lang button{font:700 11.5px/1 inherit;color:var(--muted);background:none;border:none;border-radius:7px;padding:6px 9px;cursor:pointer;transition:.18s;letter-spacing:.4px}
+.lang button:hover{color:var(--ink)}
+.lang button.on{background:linear-gradient(92deg,var(--cyan),#38bdf8);color:#04121c}
 #progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad);box-shadow:0 0 10px rgba(34,211,238,.7);transition:width .12s linear}
 
 /* ---------- каркас ---------- */
@@ -246,6 +250,10 @@ footer.page{border-top:1px solid var(--line);padding:26px 0 8px;color:var(--fain
       <svg id="icoSun" width="15" height="15" viewBox="0 0 24 24" fill="none" style="display:none"><circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span class="txt">Тема</span>
     </button>
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" id="langRu" title="Русский">RU</button>
+      <button type="button" id="langEn" title="English">EN</button>
+    </div>
     <a class="btn primary" href="https://github.com/POCTORGYEV" target="_blank" rel="noopener" title="GitHub — все проекты">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
       <span class="txt">GitHub</span>
@@ -545,6 +553,185 @@ $ deploy landing → <span class="t-ok">https://poctorgyev.github.io ✓</span><
     }, {rootMargin:"-38% 0px -55% 0px", threshold:0});
     targets.forEach(function(t){ so.observe(t); });
   }
+
+  /* ── язык RU / EN ── */
+  var I18N = {
+    ru: [
+      ["header .logo small", "портфолио · dev &amp; security"],
+      ["#themeBtn .txt", "Тема"],
+      [".toc h4", "Содержание"],
+      [".toc .links a:nth-child(1)", "<b>01</b>Направления"],
+      [".toc .links a:nth-child(2)", "<b>02</b>Стек"],
+      [".toc .links a:nth-child(3)", "<b>03</b>Проекты"],
+      [".toc .links a:nth-child(4)", "<b>04</b>Принципы"],
+      [".toc .links a:nth-child(5)", "<b>05</b>Контакты"],
+      [".toc .tip", "Весь код — на GitHub под MIT. Тесты и CI открыты: можно запустить и проверить."],
+      [".hero .eyebrow", "Портфолио · 2026"],
+      [".hero h1", 'Делаю то, что <span class="g">работает</span>'],
+      [".hero .lede", "Full-cycle разработчик и security-инженер: боты, сайты, backend, Web3/TON, игры на Godot, кастомные инструменты безопасности. Всё — работающий код с тестами и CI; лучшие проекты открыты на GitHub (MIT)."],
+      [".hero .chips > span:nth-child(1)", "<i></i>6 открытых проектов"],
+      [".hero .chips > span:nth-child(2)", "<i></i>180+ автотестов в CI"],
+      [".hero .chips > span:nth-child(3)", "<i></i>9 языков в стеке"],
+      [".hero .chips > span:nth-child(4)", "<i></i>лицензия MIT"],
+      ["#directions h2", "Чем занимаюсь"],
+      ["#directions .intro", "Полный цикл — от идеи и прототипа до продакшена, тестов и документации. Ниже направления, где есть реальный опыт и работающий код: любой проект можно открыть на GitHub и проверить."],
+      ["#directions .cards > div:nth-child(1) h3", '<span class="ico" aria-hidden="true">🤖</span>Боты и автоматизация'],
+      ["#directions .cards > div:nth-child(1) p", "Telegram- и Discord-боты, парсеры и сборщики данных, антидетект-сбор (обход Cloudflare/капч), автопостинг, интеграции с API — от простого бота до распределённой автоматизации."],
+      ["#directions .cards > div:nth-child(2) h3", '<span class="ico" aria-hidden="true">🌐</span>Сайты и веб-приложения'],
+      ["#directions .cards > div:nth-child(2) p", "Лендинги, корпоративные сайты, админки, личные кабинеты. Чистый HTML/CSS/JS или под ваш стек — быстро, адаптивно, без тяжёлых фреймворков «по умолчанию»."],
+      ["#directions .cards > div:nth-child(3) h3", '<span class="ico" aria-hidden="true">⚙️</span>Backend и API'],
+      ["#directions .cards > div:nth-child(3) p", "Асинхронный Python, REST-сервисы, интеграции с внешними API, базы данных, очереди задач. Архитектура под нагрузку — от скрипта до сервиса."],
+      ["#directions .cards > div:nth-child(4) h3", '<span class="ico" aria-hidden="true">⛓️</span>Web3 и TON'],
+      ["#directions .cards > div:nth-child(4) p", "Смарт-контракты (Solidity, Tact), работа с кошельками и транзакциями, анализ dApp. От PoC до продакшена — с пониманием того, где теряются деньги."],
+      ["#directions .cards > div:nth-child(5) h3", '<span class="ico" aria-hidden="true">🛡️</span>Кибербезопасность: пентест и OSINT'],
+      ["#directions .cards > div:nth-child(5) p", "Аудит веб-приложений, инфраструктуры и бизнес-логики. OSINT-проверки контрагентов и утечек. Отчёт с доказательствами, приоритетами и готовыми фиксами."],
+      ["#directions .cards > div:nth-child(5) .badge", "отчёт + фиксы"],
+      ["#directions .cards > div:nth-child(6) h3", '<span class="ico" aria-hidden="true">🤯</span>Безопасность ИИ-агентов и LLM'],
+      ["#directions .cards > div:nth-child(6) p", "Prompt injection, Trojan Source, скрытый Unicode в репозиториях, риски RAG-базы. Аудит того, что классический SAST не видит."],
+      ["#directions .cards > div:nth-child(6) .badge", "2026-стандарт"],
+      ["#directions .cards > div:nth-child(7) h3", '<span class="ico" aria-hidden="true">🖥️</span>Десктоп-инструменты и CLI'],
+      ["#directions .cards > div:nth-child(7) p", "Утилиты, внутренние инструменты, автоматизация рутины. C/C++, Rust, Python — под задачу: от консольного парсера до GUI."],
+      ["#directions .cards > div:nth-child(8) h3", '<span class="ico" aria-hidden="true">🎮</span>Прототипы и игры (Godot)'],
+      ["#directions .cards > div:nth-child(8) p", "Быстрые прототипы механик, демо-версии, GDScript. Когда нужно показать идею в действии — а не на слайдах."],
+      ["#stack h2", "Стек и инструменты"],
+      ["#stack .intro", "Выбираю инструмент под задачу, а не наоборот. Всё ниже — в реальном использовании, не «знаю теоретически»."],
+      ["#stack > div:nth-child(3) h3", "Языки программирования"],
+      ["#stack > div:nth-child(4) h3", "Веб, автоматизация и сборка"],
+      ["#stack > div:nth-child(5) h3", "Безопасность и разведка"],
+      ["#stack > div:nth-child(6) h3", "Окружение и практики"],
+      ["#projects h2", "Проекты"],
+      ["#projects .intro", "Инструменты, которые я строю для себя — и отдаю сообществу. Код открыт, лицензия MIT, тесты и CI в каждом репозитории."],
+      [".code .lang", "battlement · живой скан"],
+      ["#projects thead th:nth-child(1)", "Проект"],
+      ["#projects thead th:nth-child(2)", "Что делает"],
+      ["#projects thead th:nth-child(3)", "Цифры"],
+      ["#projects tbody tr:nth-child(1) td:nth-child(2)", "Единый security-posture сканер: секреты, уязвимые конфигурации (Docker/k8s/nginx/CI) и AI-поверхность в одном отчёте. Zero-dependency Python, SARIF 2.1.0, CI-ready."],
+      ["#projects tbody tr:nth-child(1) td:nth-child(3)", "<strong>24 правила</strong> · 33 теста"],
+      ["#projects tbody tr:nth-child(2) td:nth-child(2)", 'Статический аудитор GitHub Actions workflow\u0027ов: инъекции через untrusted-контекст (github.event.*), неподписанные и typosquatted actions, утечка секретов в pull_request_target, раздутые permissions. Собственный YAML-парсер на stdlib с точной нумерацией строк; text / JSON / SARIF 2.1.0, <code>--fail-on</code> для гейтинга в CI.'],
+      ["#projects tbody tr:nth-child(2) td:nth-child(3)", "<strong>14 правил</strong> · OWASP CI/CD Top 10 · 62 теста зелёные (Py 3.11–3.13) + self-scan в CI"],
+      ["#projects tbody tr:nth-child(3) td:nth-child(2)", "Закалированный ERC-4626 стейкинг-вольт: Solidity 0.8.26, zero runtime dependencies — Math (mulDiv на цифрах base-2¹²⁸), SafeERC20, Ownable2Step, Pausable и ReentrancyGuard написаны с нуля, без OpenZeppelin. Reward emissions с Compound-style учётом, защита first-depositor, dust-guards."],
+      ["#projects tbody tr:nth-child(3) td:nth-child(3)", "<strong>39 тестов</strong>: unit + fuzz + дифференциальные векторы + инварианты (~128k вызовов) · Slither в CI"],
+      ["#projects tbody tr:nth-child(4) td:nth-child(2)", "Аудитор безопасности MCP-серверов: проверяет до того, как агенты им доверят — секреты, supply-chain ловушки, tool poisoning и prompt-injection в описаниях инструментов. Статический анализ + живой проб через JSON-RPC handshake; SARIF 2.1.0."],
+      ["#projects tbody tr:nth-child(4) td:nth-child(3)", "<strong>19 правил</strong> · 55 тестов"],
+      ["#projects tbody tr:nth-child(5) td:nth-child(2)", "Любой сайт в типизированный API: автоматически находит повторяющиеся элементы страницы (карточки, записи) и отдаёт чистый JSON / JSON Schema / Python dataclass. Пагинация, ретраи с backoff, прокси, UA-ротация."],
+      ["#projects tbody tr:nth-child(5) td:nth-child(3)", "<strong>zero-dependency</strong> Python для агентов и CI"],
+      ["#projects tbody tr:nth-child(6) td:nth-child(2)", "«Пепельная Вуаль» — 2D mage RPG на Godot 4: динамические квесты, артефакты, алхимия, 4 акта. Полный игровой цикл: механики → системы (квесты, инвентарь, HUD) → headless-тесты (smoke + integration, зелёные) → собранная Android-сборка APK."],
+      ["#projects tbody tr:nth-child(6) td:nth-child(3)", "<strong>GDScript · Godot 4</strong> · тесты зелёные · APK собран"],
+      ["#projects .verdict", "<strong>Итог:</strong> шесть проектов в четырёх разных доменах — security, CI/CD, web3, автоматизация и геймдев. Каждый можно открыть, прочитать код, запустить тесты и проверить CI — это лучший аргумент."],
+      ["#principles h2", "Принципы"],
+      ["#principles .intro", "Эти стандарты видны в каждом репозитории — их можно проверить по коду, а не верить на слово."],
+      ["#principles ol.num > li:nth-child(1)", "<strong>Открытый код.</strong> Важные инструменты публикую на GitHub под MIT. Код — лучший аргумент в пользу качества."],
+      ["#principles ol.num > li:nth-child(2)", "<strong>Тесты и CI.</strong> Каждый инструмент идёт с тест-сьютом: unit, fuzz, интеграционные. Зелёный CI — минимум, а не награда."],
+      ["#principles ol.num > li:nth-child(3)", "<strong>Документация.</strong> README объясняет, что делает проект и почему так устроен. Без «just works» без объяснений."],
+      ["#principles ol.num > li:nth-child(4)", "<strong>Без чёрных ящиков.</strong> Решения и компромиссы объясняю по-человечески: что выбрано, от чего отказался и зачем."],
+      ["#contact h2", "Контакты"],
+      [".contact-panel p", "<strong>Открыт к интересным проектам.</strong> Хотите обсудить проект, коллаборацию или просто посмотреть код — пишите. Лучшее портфолио лежит на GitHub: его можно потрогать руками."],
+      ["footer.page > span", "© 2026 POCTORGYEV · портфолио: разработка · security · web3 · игры"]
+    ],
+    en: [
+      ["header .logo small", "portfolio · dev &amp; security"],
+      ["#themeBtn .txt", "Theme"],
+      [".toc h4", "Contents"],
+      [".toc .links a:nth-child(1)", "<b>01</b>Directions"],
+      [".toc .links a:nth-child(2)", "<b>02</b>Stack"],
+      [".toc .links a:nth-child(3)", "<b>03</b>Projects"],
+      [".toc .links a:nth-child(4)", "<b>04</b>Principles"],
+      [".toc .links a:nth-child(5)", "<b>05</b>Contact"],
+      [".toc .tip", "All code is on GitHub under MIT. Tests and CI are open — run them and verify."],
+      [".hero .eyebrow", "Portfolio · 2026"],
+      [".hero h1", 'I build what <span class="g">works</span>'],
+      [".hero .lede", "Full-cycle developer &amp; security engineer: bots, websites, backends, Web3/TON, Godot games, custom security tooling. Everything is working code with tests and CI; the best projects are open on GitHub (MIT)."],
+      [".hero .chips > span:nth-child(1)", "<i></i>6 open-source projects"],
+      [".hero .chips > span:nth-child(2)", "<i></i>180+ automated tests in CI"],
+      [".hero .chips > span:nth-child(3)", "<i></i>9 languages in the stack"],
+      [".hero .chips > span:nth-child(4)", "<i></i>MIT license"],
+      ["#directions h2", "What I do"],
+      ["#directions .intro", "Full cycle — from idea and prototype to production, tests and documentation. Below are the areas with real experience and working code: open any project on GitHub and verify it yourself."],
+      ["#directions .cards > div:nth-child(1) h3", '<span class="ico" aria-hidden="true">🤖</span>Bots &amp; automation'],
+      ["#directions .cards > div:nth-child(1) p", "Telegram &amp; Discord bots, data parsers and collectors, anti-detect collection (Cloudflare/captcha bypass), auto-posting, API integrations — from a simple bot to distributed automation."],
+      ["#directions .cards > div:nth-child(2) h3", '<span class="ico" aria-hidden="true">🌐</span>Websites &amp; web apps'],
+      ["#directions .cards > div:nth-child(2) p", "Landing pages, corporate sites, admin dashboards, personal accounts. Clean HTML/CSS/JS or your stack — fast, responsive, no heavy frameworks by default."],
+      ["#directions .cards > div:nth-child(3) h3", '<span class="ico" aria-hidden="true">⚙️</span>Backend &amp; APIs'],
+      ["#directions .cards > div:nth-child(3) p", "Async Python, REST services, external API integrations, databases, task queues. Architecture that scales — from a script to a service."],
+      ["#directions .cards > div:nth-child(4) h3", '<span class="ico" aria-hidden="true">⛓️</span>Web3 &amp; TON'],
+      ["#directions .cards > div:nth-child(4) p", "Smart contracts (Solidity, Tact), wallets and transactions, dApp analysis. From PoC to production — with an eye on where money leaks."],
+      ["#directions .cards > div:nth-child(5) h3", '<span class="ico" aria-hidden="true">🛡️</span>Cybersecurity: pentest &amp; OSINT'],
+      ["#directions .cards > div:nth-child(5) p", "Web application, infrastructure and business-logic audits. OSINT checks for counterparties and data leaks. A report with evidence, priorities and ready-to-apply fixes."],
+      ["#directions .cards > div:nth-child(5) .badge", "report + fixes"],
+      ["#directions .cards > div:nth-child(6) h3", '<span class="ico" aria-hidden="true">🤯</span>AI-agent &amp; LLM security'],
+      ["#directions .cards > div:nth-child(6) p", "Prompt injection, Trojan Source, hidden Unicode in repositories, RAG-pipeline risks. Auditing what classic SAST can\u2019t see."],
+      ["#directions .cards > div:nth-child(6) .badge", "2026 standard"],
+      ["#directions .cards > div:nth-child(7) h3", '<span class="ico" aria-hidden="true">🖥️</span>Desktop tools &amp; CLI'],
+      ["#directions .cards > div:nth-child(7) p", "Utilities, internal tooling, routine automation. C/C++, Rust, Python — fit for purpose: from a console parser to a GUI."],
+      ["#directions .cards > div:nth-child(8) h3", '<span class="ico" aria-hidden="true">🎮</span>Prototypes &amp; games (Godot)'],
+      ["#directions .cards > div:nth-child(8) p", "Fast mechanic prototypes, demo builds, GDScript. When you need to show the idea in action — not on slides."],
+      ["#stack h2", "Stack &amp; tools"],
+      ["#stack .intro", "I pick the tool for the job, not the other way around. Everything below is in real use — not \u201ctheoretical knowledge\u201d."],
+      ["#stack > div:nth-child(3) h3", "Programming languages"],
+      ["#stack > div:nth-child(4) h3", "Web, automation &amp; build"],
+      ["#stack > div:nth-child(5) h3", "Security &amp; recon"],
+      ["#stack > div:nth-child(6) h3", "Environment &amp; practices"],
+      ["#projects h2", "Projects"],
+      ["#projects .intro", "Tools I build for myself — and give to the community. Code is open, MIT licensed, tests &amp; CI in every repository."],
+      [".code .lang", "battlement · live scan"],
+      ["#projects thead th:nth-child(1)", "Project"],
+      ["#projects thead th:nth-child(2)", "What it does"],
+      ["#projects thead th:nth-child(3)", "Numbers"],
+      ["#projects tbody tr:nth-child(1) td:nth-child(2)", "Unified security-posture scanner: secrets, vulnerable configurations (Docker/k8s/nginx/CI) and the AI surface in one report. Zero-dependency Python, SARIF 2.1.0, CI-ready."],
+      ["#projects tbody tr:nth-child(1) td:nth-child(3)", "<strong>24 rules</strong> · 33 tests"],
+      ["#projects tbody tr:nth-child(2) td:nth-child(2)", "Static auditor for GitHub Actions workflows: injection via untrusted context (github.event.*), unsigned and typosquatted actions, secret leaks in pull_request_target, bloated permissions. Own stdlib YAML parser with exact line numbers; text / JSON / SARIF 2.1.0, <code>--fail-on</code> for CI gating."],
+      ["#projects tbody tr:nth-child(2) td:nth-child(3)", "<strong>14 rules</strong> · OWASP CI/CD Top 10 · 62 tests green (Py 3.11–3.13) + self-scan in CI"],
+      ["#projects tbody tr:nth-child(3) td:nth-child(2)", "Hardened ERC-4626 staking vault: Solidity 0.8.26, zero runtime dependencies — Math (mulDiv on base-2¹²⁸ digits), SafeERC20, Ownable2Step, Pausable and ReentrancyGuard written from scratch, no OpenZeppelin. Compound-style reward emissions accounting, first-depositor protection, dust guards."],
+      ["#projects tbody tr:nth-child(3) td:nth-child(3)", "<strong>39 tests</strong>: unit + fuzz + differential vectors + invariants (~128k calls) · Slither in CI"],
+      ["#projects tbody tr:nth-child(4) td:nth-child(2)", "Security auditor for MCP servers: checks before agents trust them — secrets, supply-chain traps, tool poisoning and prompt injection in tool descriptions. Static analysis + live probe via JSON-RPC handshake; SARIF 2.1.0."],
+      ["#projects tbody tr:nth-child(4) td:nth-child(3)", "<strong>19 rules</strong> · 55 tests"],
+      ["#projects tbody tr:nth-child(5) td:nth-child(2)", "Any website into a typed API: auto-detects repeated page elements (cards, entries) and returns clean JSON / JSON Schema / Python dataclass. Pagination, retries with backoff, proxies, UA rotation."],
+      ["#projects tbody tr:nth-child(5) td:nth-child(3)", "<strong>zero-dependency</strong> Python for agents &amp; CI"],
+      ["#projects tbody tr:nth-child(6) td:nth-child(2)", "Ashenveil — a 2D mage RPG in Godot 4: dynamic quests, artifacts, alchemy, 4 acts. Full game loop: mechanics → systems (quests, inventory, HUD) → headless tests (smoke + integration, green) → built Android APK."],
+      ["#projects tbody tr:nth-child(6) td:nth-child(3)", "<strong>GDScript · Godot 4</strong> · tests green · APK built"],
+      ["#projects .verdict", "<strong>Bottom line:</strong> six projects across four different domains — security, CI/CD, web3, automation and game dev. Every one can be opened, read, tested and verified in CI — that\u2019s the best argument."],
+      ["#principles h2", "Principles"],
+      ["#principles .intro", "These standards are visible in every repository — verifiable in code, not taken on faith."],
+      ["#principles ol.num > li:nth-child(1)", "<strong>Open code.</strong> Important tools are published on GitHub under MIT. Code is the best argument for quality."],
+      ["#principles ol.num > li:nth-child(2)", "<strong>Tests &amp; CI.</strong> Every tool ships with a test suite: unit, fuzz, integration. Green CI is the minimum, not a reward."],
+      ["#principles ol.num > li:nth-child(3)", "<strong>Documentation.</strong> The README explains what the project does and why it\u2019s built that way. No unexplained \u201cit just works\u201d."],
+      ["#principles ol.num > li:nth-child(4)", "<strong>No black boxes.</strong> Decisions and trade-offs explained in plain terms: what was chosen, what was rejected and why."],
+      ["#contact h2", "Contact"],
+      [".contact-panel p", "<strong>Open to interesting projects.</strong> Want to discuss a project, collaborate or just look at the code — reach out. The best portfolio lives on GitHub: you can touch it with your hands."],
+      ["footer.page > span", "© 2026 POCTORGYEV · portfolio: development · security · web3 · games"]
+    ]
+  };
+  var ATTRS = {
+    ru: [["#themeBtn","title","Переключить тему"],["#themeBtn","aria-label","Переключить тему"],["header a.btn.primary","title","GitHub — все проекты"],["#toTop","title","Наверх"],["#toTop","aria-label","Наверх"]],
+    en: [["#themeBtn","title","Toggle theme"],["#themeBtn","aria-label","Toggle theme"],["header a.btn.primary","title","GitHub — all projects"],["#toTop","title","Back to top"],["#toTop","aria-label","Back to top"]]
+  };
+  var TITLES = {ru:"POCTORGYEV — портфолио: разработка · security · web3 · игры", en:"POCTORGYEV — portfolio: development · security · web3 · games"};
+  var DESCS = {
+    ru:"Портфолио full-cycle разработчика и security-инженера: боты, сайты, backend, Web3/TON, игры на Godot, кастомные инструменты безопасности. Открытые проекты с тестами и CI — на GitHub.",
+    en:"Full-cycle developer & security engineer portfolio: bots, websites, backends, Web3/TON, Godot games, custom security tools. Open-source projects with tests and CI on GitHub."
+  };
+  var langRu = document.getElementById("langRu"), langEn = document.getElementById("langEn");
+  function applyLang(l){
+    var list = I18N[l] || [];
+    for(var i=0;i<list.length;i++){
+      var el = document.querySelector(list[i][0]);
+      if(el) el.innerHTML = list[i][1];
+    }
+    (ATTRS[l]||[]).forEach(function(a){ var e=document.querySelector(a[0]); if(e) e.setAttribute(a[1], a[2]); });
+    document.title = TITLES[l];
+    root.lang = l;
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", DESCS[l]);
+    langRu.classList.toggle("on", l === "ru");
+    langEn.classList.toggle("on", l === "en");
+    try{ localStorage.setItem("pocorgyev-lang", l); }catch(e){}
+  }
+  langRu.addEventListener("click", function(){ applyLang("ru"); });
+  langEn.addEventListener("click", function(){ applyLang("en"); });
+  var savedL = null;
+  try{ savedL = localStorage.getItem("pocorgyev-lang"); }catch(e){}
+  var initL = (savedL === "ru" || savedL === "en") ? savedL : (((navigator.language||"").toLowerCase().indexOf("en")===0) ? "en" : "ru");
+  applyLang(initL);
 })();
 </script>
 
